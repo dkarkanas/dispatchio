@@ -30,13 +30,8 @@ public static class ServiceCollectionExtensions
     /// </exception>
     public static IServiceCollection AddDispatchio(this IServiceCollection services, Action<EventBusOptions> configure)
     {
-#if NETSTANDARD2_0
-        if (services is null) throw new ArgumentNullException(nameof(services));
-        if (configure is null) throw new ArgumentNullException(nameof(configure));
-#else
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configure);
-#endif
 
         var options = new EventBusOptions();
         configure(options);

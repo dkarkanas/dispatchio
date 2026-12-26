@@ -24,6 +24,10 @@ See [CHANGELOG.md](CHANGELOG.md) for a list of notable changes in each release.
 
 ## Install
 
+Dispatchio 2.0 targets .NET 10 and .NET 11. If your application uses .NET 8, .NET 9,
+or .NET Standard 2.0, upgrade its target framework before installing 2.0 or stay on
+Dispatchio 1.1.2.
+
 ```bash
 dotnet add package Dispatchio
 ```
@@ -156,15 +160,25 @@ samples/Dispatchio.SampleConsole/   → minimal console host wiring everything u
 
 ## Building & testing locally
 
-Clone the repo and run:
+Install the .NET 10 and 11 SDKs. The .NET 11 SDK builds the solution, and the tests run on both runtimes.
 
 ```bash
 git clone https://github.com/dkarkanas/dispatchio.git
 cd dispatchio
 dotnet restore
 dotnet build -c Release
-dotnet test
-dotnet run -c Release --project benchmark/Dispatchio.Benchmark
+dotnet test -c Release --no-build
+dotnet run -c Release -f net10.0 --project samples/Dispatchio.SampleConsole
+dotnet run -c Release -f net11.0 --project samples/Dispatchio.SampleConsole
+```
+
+Run the benchmarks separately for each runtime. BenchmarkDotNet 0.15.8 requires
+in-process execution on .NET 11, which the benchmark runner selects automatically.
+Pass `-- --inProcess` on .NET 10 to use the same execution mode for comparisons.
+
+```bash
+dotnet run -c Release -f net10.0 --project benchmark/Dispatchio.Benchmark
+dotnet run -c Release -f net11.0 --project benchmark/Dispatchio.Benchmark
 ```
 
 ## Contributing

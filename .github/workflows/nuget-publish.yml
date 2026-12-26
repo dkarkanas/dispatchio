@@ -19,15 +19,15 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Restore
-        run: dotnet restore test/UnitTests/UnitTests.csproj
+        run: dotnet restore Dispatchio.slnx
 
       - name: Build
-        run: |
-          dotnet build src/Dispatchio/Dispatchio.csproj --no-restore -c Release
-          dotnet build test/UnitTests/UnitTests.csproj --no-restore -c Release
+        run: dotnet build Dispatchio.slnx --no-restore -c Release
 
       - name: Test
         run: dotnet test test/UnitTests/UnitTests.csproj --no-build -c Release
