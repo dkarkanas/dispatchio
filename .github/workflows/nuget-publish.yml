@@ -24,10 +24,10 @@ jobs:
             11.0.x
 
       - name: Restore
-        run: dotnet restore Dispatchio.slnx
+        run: dotnet restore test/UnitTests/UnitTests.csproj
 
       - name: Build
-        run: dotnet build Dispatchio.slnx --no-restore -c Release
+        run: dotnet build test/UnitTests/UnitTests.csproj --no-restore -c Release
 
       - name: Test
         run: dotnet test test/UnitTests/UnitTests.csproj --no-build -c Release
