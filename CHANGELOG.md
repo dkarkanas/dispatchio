@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-26
+
+### Breaking changes
+- Removed .NET Standard 2.0, .NET 8, and .NET 9 targets. Dispatchio now requires .NET 10 or later.
+
+### Added
+- Added .NET 11 support across the library, tests, sample, and benchmarks.
+
+### Changed
+- Updated `Microsoft.Extensions.DependencyInjection.Abstractions` to 10.0.16 for .NET 10 and use the shared framework on .NET 11.
+
 ## [1.1.2] - 2026-09-15
 ### Added
 - Upgrade `Microsoft.Extensions.DependencyInjection.Abstractions` to latest

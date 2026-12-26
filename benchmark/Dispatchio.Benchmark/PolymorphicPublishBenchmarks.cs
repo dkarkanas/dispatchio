@@ -1,5 +1,4 @@
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
 using Dispatchio.Strategies;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,9 +15,6 @@ namespace Dispatchio.Benchmark;
 /// base-class and interface handlers, which is exactly the overhead being measured.
 /// </summary>
 [MemoryDiagnoser]
-[SimpleJob(RuntimeMoniker.Net80)]
-[SimpleJob(RuntimeMoniker.Net90)]
-[SimpleJob(RuntimeMoniker.Net10_0, baseline: true)]
 public class PolymorphicPublishBenchmarks
 {
     private IServiceProvider _exactProvider = null!;

@@ -1,5 +1,4 @@
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
 using Dispatchio.Strategies;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,12 +7,9 @@ namespace Dispatchio.Benchmark;
 
 /// <summary>
 /// Compares EventBus's dispatch cost against MediatR for notification publish with a growing
-/// number of handlers. Run with: dotnet run -c Release --project benchmarks/EventBus.Benchmarks
+/// number of handlers.
 /// </summary>
 [MemoryDiagnoser]
-[SimpleJob(RuntimeMoniker.Net80)]
-[SimpleJob(RuntimeMoniker.Net90)]
-[SimpleJob(RuntimeMoniker.Net10_0, baseline: true)]
 public class PublishBenchmarks
 {
     private IServiceProvider _eventBusProvider = null!;

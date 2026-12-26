@@ -29,11 +29,7 @@ public sealed class EventBusOptions
     /// </summary>
     public EventBusOptions RegisterHandlersFromAssembly(Assembly assembly)
     {
-#if NETSTANDARD2_0
-        if (assembly is null) throw new ArgumentNullException(nameof(assembly));
-#else
         ArgumentNullException.ThrowIfNull(assembly);
-#endif
         AssembliesToScan.Add(assembly);
         return this;
     }
